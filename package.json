@@ -1,0 +1,26 @@
+{
+  "name": "luma-brick",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc -b",
+    "build": "npm run typecheck && vite build",
+    "build:wechat": "npm run typecheck && vite build --config vite.wechat.config.mts",
+    "test:wechat": "npm run build:wechat && playwright test --config playwright.wechat.config.ts",
+    "build:douyin": "npm run typecheck && vite build --config vite.douyin.config.mts",
+    "test:douyin": "npm run build:douyin && playwright test --config playwright.douyin.config.ts",
+    "preview": "vite preview",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "three": "0.162.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/three": "0.162.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.6"
+  }
+}

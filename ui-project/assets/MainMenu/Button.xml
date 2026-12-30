@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="152,48" extention="Button">
+  <controller name="button" pages="0,up,1,down,2,over,3,selectedOver" selected="0"/>
+  <displayList>
+    <image id="n1" name="n1" src="rftu5" xy="0,0" size="152,48" aspect="true">
+      <gearDisplay controller="button" pages="0"/>
+      <relation target="" sidePair="width-width,height-height"/>
+    </image>
+    <image id="n2" name="n2" src="rftu6" xy="0,0" size="152,48" aspect="true">
+      <gearDisplay controller="button" pages="1,3"/>
+      <relation target="" sidePair="width-width,height-height"/>
+    </image>
+    <image id="n3" name="n3" src="rftu7" xy="0,0" size="152,48" aspect="true">
+      <gearDisplay controller="button" pages="2"/>
+      <relation target="" sidePair="width-width,height-height"/>
+    </image>
+    <image id="n5" name="brick" src="rftu8" xy="26,14" size="19,20" touchable="false">
+      <relation target="" sidePair="middle-middle"/>
+    </image>
+    <text id="n4" name="title" xy="28,0" size="124,48" fontSize="17" color="#112343" align="center" vAlign="middle" autoSize="none" singleLine="true" text="暂停旋转">
+      <relation target="" sidePair="width-width,height-height"/>
+    </text>
+  </displayList>
+  <Button/>
+</component>

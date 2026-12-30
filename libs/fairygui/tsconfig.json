@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "strictNullChecks": false,
+    "useDefineForClassFields": false,
+    "isolatedModules": true,
+    "composite": true,
+    "emitDeclarationOnly": true,
+    "outDir": "../../.local/types/fairygui",
+    "types": []
+  },
+  "include": ["src"]
+}

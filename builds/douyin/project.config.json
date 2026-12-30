@@ -1,0 +1,9 @@
+{
+  "projectname": "luma-brick",
+  "description": "Luma Brick 抖音小游戏兼容性验证",
+  "compileType": "game",
+  "appid": "",
+  "setting": {
+    "es6": false
+  }
+}

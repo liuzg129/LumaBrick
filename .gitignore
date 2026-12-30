@@ -1,4 +1,11 @@
 # Build and Release Folders
+node_modules/
+dist/
+.local/
+test-results/
+playwright-report/
+ui-project/.objs/
+ui-project/.settings/
 bin-debug/
 bin-release/
 [Oo]bj/
