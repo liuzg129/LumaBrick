@@ -20,7 +20,7 @@
 
 | 关注点 | A01.5 的实现与证据 | 小游戏端仍需核实 |
 | --- | --- | --- |
-| 帧调度 | [主循环](../src/main.ts#L118)统一推进场景和 `Timers.advance`，后台取消帧，恢复首帧时间增量为 0。[浏览器回归](../tests/compatibility.spec.ts#L58)检查重复恢复后每帧只绘制一次。 | 原生切后台、连续恢复和未结束触摸能否正确联动 |
+| 帧调度 | [主循环](../src/game/demo.ts#L96)统一推进场景和 `Timers.advance`，后台取消帧，恢复首帧时间增量为 0。[浏览器回归](../tests/compatibility.spec.ts#L58)检查重复恢复后每帧只绘制一次。 | 原生切后台、连续恢复和未结束触摸能否正确联动 |
 | UI 包加载失败 | [UIPackage](../libs/fairygui/src/ui/UIPackage.ts#L77) 等待宿主读取和图集加载，失败会传到启动入口。[缺失文件测试](../tests/compatibility.spec.ts#L367)分别覆盖描述和图集缺失。 | 原生文件路径、图片解码失败、纹理上传和错误信息 |
 | 浏览器依赖 | [UIHost](../libs/fairygui/src/core/UIHost.ts) 承接离屏画布、输入框、时间和资源读取。[本地运行时记录](../libs/fairygui/README.md#a015-宿主接口)列出改动及仍沿用上游实现的音频路径。 | 中文字形测量、原生输入法、安全区及音频 |
 | 画面与逻辑验证 | [Web 入口](../src/platform/web/entry.ts)在带 `?inspect` 的页面提供只读 `readGameState()`，返回暂停、颜色、宽高。测试结合画布像素判断实际显示。 | 开发者工具和真机分别记录实际 WebGL 版本及合成画面 |
@@ -35,7 +35,7 @@ Pixifact 的[公共启动逻辑](https://github.com/hxg2050/pixifact/blob/8e96ec
 | 手势归属 | [Three 输入层](https://github.com/hxg2050/pixifact/blob/8e96ecfc956077b39ced5b0ae92168893d8894d5/packages/three/src/input.ts)按指针 ID 跟踪从场景开始的拖动，让相机控件只接收分配给场景的事件。 | 一指按住 UI，另一指拖动场景，分别检查两指抬起、越界和取消后的状态。 |
 | 前后台切换 | [生命周期绑定](https://github.com/hxg2050/pixifact/blob/8e96ecfc956077b39ced5b0ae92168893d8894d5/packages/pixifact/src/platform/minigame/lifecycle.ts)记录隐藏前循环是否运行，[触摸层](https://github.com/hxg2050/pixifact/blob/8e96ecfc956077b39ced5b0ae92168893d8894d5/packages/pixifact/src/platform/minigame/input.ts)在隐藏时清空活动指针。 | 手动暂停后切后台再回来，UI 仍能操作，模型保持暂停。按住模型切后台，恢复后松手不能误触发变色。 |
 
-要区分**拖动归属与点击判定**。[Pixifact 示例](https://github.com/hxg2050/pixifact/blob/8e96ecfc956077b39ced5b0ae92168893d8894d5/sample-projects/three-demo/src/game.ts)按下时就拾取模型。[本地示例](../src/main.ts#L104)在抬起时检查起止命中、UI 遮挡和 8 个逻辑像素的移动阈值。前者适合研究相机拖动，后者能避免把拖动起点算成一次点击。
+要区分**拖动归属与点击判定**。[Pixifact 示例](https://github.com/hxg2050/pixifact/blob/8e96ecfc956077b39ced5b0ae92168893d8894d5/sample-projects/three-demo/src/game.ts)按下时就拾取模型。[本地示例](../src/game/demo.ts#L83)在抬起时检查起止命中、UI 遮挡和 8 个逻辑像素的移动阈值。前者适合研究相机拖动，后者能避免把拖动起点算成一次点击。
 
 ## 构建产物测试
 
@@ -86,5 +86,5 @@ Pixifact 的 [Vite 插件](https://github.com/hxg2050/pixifact/blob/8e96ecfc9560
 ## 场景与渲染边界
 
 - **场景编写**　[场景编写说明](https://github.com/hxg2050/pixifact/blob/8e96ecfc956077b39ced5b0ae92168893d8894d5/docs/zh/agent-scene-authoring.md)将可编辑的 `.scene`、同名 TypeScript 行为脚本和生成物分开。对 B03 最容易复用的是错误定位方式，例如资源引用无效时给出文件、条目、字段、实际值和预期类型。FGUI 仍以编辑器源工程为准。
-- **渲染**　[Three 插件说明](https://github.com/hxg2050/pixifact/blob/8e96ecfc956077b39ced5b0ae92168893d8894d5/docs/zh/three.md)将插件标为实验性。[版本声明](https://github.com/hxg2050/pixifact/blob/8e96ecfc956077b39ced5b0ae92168893d8894d5/packages/three/package.json)限定 Three.js r187，[图层实现](https://github.com/hxg2050/pixifact/blob/8e96ecfc956077b39ced5b0ae92168893d8894d5/packages/three/src/layer.ts#L35)要求 WebGL 2，并在 Three.js 与 PixiJS 交替绘制时重置状态。[本地绘制流程](../src/main.ts#L77)使用同一个 Three.js 渲染器，绘制 3D 后清除深度再绘制 FGUI，保留 WebGL 1 支持。
+- **渲染**　[Three 插件说明](https://github.com/hxg2050/pixifact/blob/8e96ecfc956077b39ced5b0ae92168893d8894d5/docs/zh/three.md)将插件标为实验性。[版本声明](https://github.com/hxg2050/pixifact/blob/8e96ecfc956077b39ced5b0ae92168893d8894d5/packages/three/package.json)限定 Three.js r187，[图层实现](https://github.com/hxg2050/pixifact/blob/8e96ecfc956077b39ced5b0ae92168893d8894d5/packages/three/src/layer.ts#L35)要求 WebGL 2，并在 Three.js 与 PixiJS 交替绘制时重置状态。[本地绘制流程](../src/engine/render/index.ts#L39)使用同一个 Three.js 渲染器，绘制 3D 后清除深度再绘制 FGUI，保留 WebGL 1 支持。
 - **工具取舍**　现有 FairyGUI-Editor、TypeScript 和 Playwright 已承担界面编辑、类型检查和浏览器交互验证。参考 Pixifact 的诊断、状态查询和用例设计，无需同时引入其编辑器、场景编译器或专用 CLI。

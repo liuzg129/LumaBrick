@@ -1,7 +1,7 @@
 import {
   Color4, GButton, GComponent, GGraph, GObject, GRoot, GTextField, Stage, UIPackage,
-} from '../libs/fairygui/src/FairyGUI'
-import type { ScreenSize } from './platform/interfaces'
+} from '../../libs/fairygui/src/FairyGUI'
+import type { ScreenSize } from '../platform/interfaces'
 
 function label(text: string, size: number, color: number, font = 'Microsoft YaHei, sans-serif') {
   const field = new GTextField()

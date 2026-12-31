@@ -12,7 +12,7 @@
 
 - [FairyGUI.ts](src/FairyGUI.ts) 仅将接口 `Frame` 标为类型导出。Vite 逐文件转译时可直接移除它，避免浏览器请求不存在的运行时导出。
 - [独立的 TypeScript 配置](tsconfig.json) 保留上游的 `strictNullChecks: false` 和类字段赋值语义，启用 `isolatedModules` 检查逐文件转译。应用与测试继续启用完整严格检查。
-- [应用入口](../../src/main.ts) 直接导入本地源码。根项目通过 TypeScript 项目引用执行 `npm run typecheck`，先检查库并在 `.local/types/` 生成声明，再检查应用。Vite 开发和生产构建直接编译源码，和应用共用根目录的 Three.js。
+- [渲染器](../../src/engine/render/index.ts)和[示例](../../src/game/demo.ts)直接导入本地源码。根项目通过 TypeScript 项目引用执行 `npm run typecheck`，先检查库并在 `.local/types/` 生成声明，再检查应用。Vite 开发和生产构建直接编译源码，和应用共用根目录的 Three.js。
 
 ### A01.5 宿主接口
 
